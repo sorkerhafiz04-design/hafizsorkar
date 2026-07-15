@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --foreground: #ffffff;
+  --primary: #00E5FF;
+  --secondary: #7C3AED;
+  --accent: #38BDF8;
+  --muted: #94A3B8;
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+
+  /* ---------- KEYFRAMES ---------- */
+
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+
+  @keyframes aurora {
+    0%, 100% { transform: translate(0%, 0%) scale(1.0); opacity: 0.35; }
+    25%       { transform: translate(8%, -6%) scale(1.12); opacity: 0.55; }
+    50%       { transform: translate(-6%, 10%) scale(0.95); opacity: 0.4;  }
+    75%       { transform: translate(-10%, -4%) scale(1.08); opacity: 0.6; }
+  }
+
+  @keyframes aurora2 {
+    0%, 100% { transform: translate(0%, 0%) scale(1.0); opacity: 0.25; }
+    33%       { transform: translate(-12%, 8%) scale(1.15); opacity: 0.45; }
+    66%       { transform: translate(10%, -8%) scale(0.92); opacity: 0.3; }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33%       { transform: translateY(-18px) rotate(1deg); }
+    66%       { transform: translateY(-8px) rotate(-1deg); }
+  }
+
+  @keyframes float-medium {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  @keyframes border-glow {
+    0%, 100% { border-color: rgba(0, 229, 255, 0.15); box-shadow: 0 0 0px rgba(0, 229, 255, 0); }
+    50%       { border-color: rgba(0, 229, 255, 0.5);  box-shadow: 0 0 20px rgba(0, 229, 255, 0.15); }
+  }
+
+  @keyframes gradient-shift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes scan-line {
+    0%   { transform: translateY(-100%); opacity: 0; }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  @keyframes blink-bar {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  @keyframes count-up-glow {
+    0%   { text-shadow: none; }
+    100% { text-shadow: 0 0 20px rgba(0,229,255,0.6), 0 0 40px rgba(0,229,255,0.3); }
+  }
+
+  @keyframes slide-up-fade {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes orbit-ring {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.6); opacity: 0.5; }
+  }
+
+  @keyframes card-lift {
+    from { transform: translateY(0) scale(1); box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+    to   { transform: translateY(-6px) scale(1.01); box-shadow: 0 24px 60px rgba(0,229,255,0.12); }
+  }
+}
+
+/* ======================================================
+   RESET / STRUCTURE
+   ====================================================== */
+html {
+  scroll-behavior: initial;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* ======================================================
+   AURORA BACKGROUND BLOBS  (fixed, behind everything)
+   ====================================================== */
+.aurora-blob-1 {
+  position: fixed;
+  top: -20vh;
+  left: -20vw;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 229, 255, 0.18) 0%,
+    rgba(56, 189, 248, 0.08) 45%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: aurora 18s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+.aurora-blob-2 {
+  position: fixed;
+  bottom: -25vh;
+  right: -15vw;
+  width: 65vw;
+  height: 65vw;
+  background: radial-gradient(ellipse at center,
+    rgba(124, 58, 237, 0.22) 0%,
+    rgba(124, 58, 237, 0.06) 50%,
+    transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: aurora2 22s ease-in-out infinite;
+  filter: blur(50px);
+}
+
+/* ======================================================
+   NOISE OVERLAY  (cinematic grain)
+   ====================================================== */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ======================================================
+   SHIMMER TEXT EFFECT  (use class="shimmer-text")
+   ====================================================== */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #00E5FF 20%,
+    #7C3AED 40%,
+    #38BDF8 60%,
+    #ffffff 80%,
+    #00E5FF 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ======================================================
+   GRADIENT BORDER CARD (animated border glow)
+   ====================================================== */
+.glass-card {
+  background: rgba(8, 12, 28, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 229, 255, 0) 0%,
+    rgba(0, 229, 255, 0.15) 40%,
+    rgba(124, 58, 237, 0.15) 60%,
+    rgba(124, 58, 237, 0) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 229, 255, 0.2);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(0, 229, 255, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+  background: rgba(8, 12, 28, 0.75);
+}
+
+/* ======================================================
+   MAGNETIC BUTTON — premium hover deform
+   ====================================================== */
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.magnetic-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::after {
+  opacity: 1;
+}
+
+/* ======================================================
+   FLOAT ANIMATIONS
+   ====================================================== */
+.float-slow   { animation: float-slow   6s ease-in-out infinite; }
+.float-medium { animation: float-medium 4s ease-in-out infinite; }
+
+/* ======================================================
+   GLASS NAVBAR
+   ====================================================== */
+.glass-nav {
+  background: rgba(5, 8, 22, 0.80);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+/* ======================================================
+   SCROLL PROGRESS BAR
+   ====================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00E5FF, #7C3AED, #38BDF8);
+  z-index: 10000;
+  transform-origin: left;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+}
+
+/* ======================================================
+   SECTION DIVIDER  (animated gradient line)
+   ====================================================== */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,229,255,0.3) 20%,
+    rgba(124,58,237,0.5) 50%,
+    rgba(0,229,255,0.3) 80%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ======================================================
+   CUSTOM SCROLLBAR
+   ====================================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050816; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00E5FF40, #7C3AED60);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00E5FF80, #7C3AED99);
+}
+
+/* ======================================================
+   BLINK CURSOR FOR TYPEWRITER
+   ====================================================== */
+.type-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #00E5FF;
+  margin-left: 2px;
+  vertical-align: middle;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #00E5FF;
+  animation: blink-bar 0.9s step-end infinite;
+}
+
+/* ======================================================
+   HIDE CURSOR ON DESKTOP  (custom cursor active)
+   ====================================================== */
+@media (min-width: 1024px) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active select {
+    cursor: none !important;
+  }
+}
+
+/* ======================================================
+   TEXT SELECTION
+   ====================================================== */
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+  color: #fff;
+}
+
+/* ======================================================
+   SCAN LINE — subtle cinematic sweep
+   ====================================================== */
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.25), transparent);
+  pointer-events: none;
+  z-index: 9998;
+  animation: scan-line 12s linear infinite;
+}
